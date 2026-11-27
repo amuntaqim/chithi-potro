@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>দূরাগত বাতাসের চিঠি</title>
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<section id="v-home" class="view" hidden>
+  <picture><source media="(max-aspect-ratio:1/1)" srcset="assets/wall-p.webp"><img class="wall" src="assets/wall-l.webp" alt=""></picture>
+  <div class="hm">
+    <h1 class="sr">দূরাগত বাতাসের চিঠি</h1>
+    <img class="art" src="assets/title.png" alt="">
+    <form id="gate" class="gate"><input id="pw" type="password" placeholder="পাসওয়ার্ড" autocomplete="current-password" aria-label="পাসওয়ার্ড"><button class="go">প্রবেশ</button></form>
+    <p id="err" class="err" role="alert"></p>
+    <div id="enter" class="gate" hidden><a class="go" href="#/write/new">চিঠি লিখুন</a><a class="go alt" href="#/letters">আমার চিঠি</a></div>
+  </div>
+</section>
+
+<section id="v-list" class="view lv" hidden>
+  <header class="lh"><a href="#/" class="b">←</a><h2>আমার চিঠি</h2><a class="go" href="#/write/new">＋ নতুন চিঠি</a><button class="b" id="out">বের হন</button></header>
+  <div id="cards" class="cards"></div>
+</section>
+
+<section id="v-edit" class="view ed" hidden>
+  <header class="top">
+    <a href="#/letters" class="b" title="সব চিঠি">←</a>
+    <input id="title" placeholder="চিঠির শিরোনাম (ঐচ্ছিক)" aria-label="শিরোনাম">
+    <span id="st" class="st"></span>
+    <button class="b mob" id="o1" title="ফরম্যাট">Aa</button><button class="b mob" id="o2" title="মেনু">☰</button>
+  </header>
+  <aside class="rail" id="tl"></aside>
+  <main class="stage">
+    <div class="pw"><div class="paper" id="paper">
+      <div class="bg" aria-hidden="true"><img class="m" src="assets/p-mid.png" alt=""><img class="t" src="assets/p-top.webp" alt=""><img class="bt" src="assets/p-bot.webp" alt=""></div>
+      <div class="pg" id="editor" contenteditable="true" spellcheck="false" lang="bn"></div>
+    </div></div>
+  </main>
+  <aside class="rail" id="tr">
+    <button class="b r" id="sv">💾 সংরক্ষণ</button>
+    <a class="b r" href="#/write/new">✎ নতুন চিঠি</a>
+    <hr>
+    <button class="b r" data-x="pdf">📄 PDF নামান</button>
+    <button class="b r" data-x="jpg">🖼 JPG নামান</button>
+    <hr>
+    <button class="b r" id="pp">🗒 সাদা/নকশা কাগজ</button>
+    <button class="b r" id="del">🗑 চিঠি মুছুন</button>
+    <p id="wc" class="wc"></p>
+  </aside>
+</section>
+<div id="pop" hidden></div><div id="toast"></div><div id="bd"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
